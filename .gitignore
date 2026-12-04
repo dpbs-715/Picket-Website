@@ -1,0 +1,22 @@
+# Private project documentation
+/docs/
+
+# Dependencies and Astro output
+node_modules/
+/.astro/
+/dist/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Package manager logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# WebStorm and macOS
+/.idea/
+.DS_Store
