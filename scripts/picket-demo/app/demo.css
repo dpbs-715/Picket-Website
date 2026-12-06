@@ -1,0 +1,24 @@
+body { margin: 0; }
+#root { display: flex; flex-direction: column; }
+#root > .workbench { flex: 1 1 auto; height: auto; }
+.demo-identification {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  gap: 6px 12px;
+  background: var(--surface);
+  color: var(--text-strong);
+  font-size: 13px;
+}
+.demo-identification a { color: inherit; padding: 8px 0; text-decoration: underline; }
+.simulation-log { width: min(440px, calc(100% - 24px)); border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text-strong); }
+.simulation-log::backdrop { background: rgb(0 0 0 / 46%); }
+.simulation-log header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; }
+.simulation-log h1 { margin: 0; font-size: 15px; }
+.simulation-log pre { margin: 0; padding: 12px; background: var(--bg); font: 13px/1.7 ui-monospace, monospace; white-space: pre-wrap; }
+@media (max-width: 380px) {
+  .context-header, .action-footer { column-gap: 4px; }
+  .header-tools { gap: 2px; }
+}

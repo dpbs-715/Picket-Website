@@ -1,5 +1,6 @@
-# Private project documentation
-/docs/
+# Local visual checks and workbench builds
+/.taste-skill/
+/.picket-demo-stage-*/
 
 # Dependencies and Astro output
 node_modules/

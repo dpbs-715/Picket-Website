@@ -1,6 +1,60 @@
 {
-  "sourceCommit": "b9454f253d5b266921cbac7a2734dea2ba0719c1",
+  "version": "0.4.0",
+  "sourceCommit": "9d2fc095f588987d360d7554dd9984b2f013cc58",
   "sourceDirty": true,
-  "picketVersion": "0.3.9",
-  "entry": "web-demo/index.html"
+  "entry": "index.html",
+  "previews": {
+    "light": {
+      "solid": {
+        "desktop": {
+          "file": "preview/light-solid-desktop.webp",
+          "width": 760,
+          "height": 342
+        },
+        "mobile": {
+          "file": "preview/light-solid-mobile.webp",
+          "width": 356,
+          "height": 342
+        }
+      },
+      "glass": {
+        "desktop": {
+          "file": "preview/light-glass-desktop.webp",
+          "width": 760,
+          "height": 342
+        },
+        "mobile": {
+          "file": "preview/light-glass-mobile.webp",
+          "width": 356,
+          "height": 342
+        }
+      }
+    },
+    "dark": {
+      "solid": {
+        "desktop": {
+          "file": "preview/dark-solid-desktop.webp",
+          "width": 760,
+          "height": 342
+        },
+        "mobile": {
+          "file": "preview/dark-solid-mobile.webp",
+          "width": 356,
+          "height": 342
+        }
+      },
+      "glass": {
+        "desktop": {
+          "file": "preview/dark-glass-desktop.webp",
+          "width": 760,
+          "height": 342
+        },
+        "mobile": {
+          "file": "preview/dark-glass-mobile.webp",
+          "width": 356,
+          "height": 342
+        }
+      }
+    }
+  }
 }
