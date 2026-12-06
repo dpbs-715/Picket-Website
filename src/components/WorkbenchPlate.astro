@@ -1,7 +1,13 @@
 ---
-import { workbenchPreviews } from '../lib/product';
+import { demoEntry, workbenchPreviews } from '../lib/product';
 
-const preview = workbenchPreviews['light-solid'];
+import { siteCopy, type SiteLocale } from '../lib/siteCopy';
+
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const text = siteCopy[locale];
+const variants = workbenchPreviews(locale);
+const preview = variants['light-solid'];
 // Two engraved branches take different paths and converge at the right edge.
 const ridges = Array.from({ length: 28 }, (_, index) => {
   const d = index * 6;
@@ -45,20 +51,25 @@ const folds = Array.from({ length: 17 }, (_, index) => {
       <path d="M52 56h84M72 36v40m1136-40v40m-64-20h84M52 464h84m-64-20v40m1136-40v40m-64-20h84" />
       <path d="M95 56h1090m-1090 408h1090M72 85v346m1136-346v346" stroke-dasharray="1 7" />
       <circle cx="1044" cy="140" r="106" stroke-dasharray="2 13" />
-      <path data-assembly-ink d="M88 343h75l63-56h161m524-72h101l83-72h94" />
+      <path d="M88 343h75l63-56h161m524-72h101l83-72h94" />
     </g>
     <g fill="url(#ink-disc)" stroke="var(--plate-light)" stroke-width=".8">
       <circle cx="163" cy="343" r="7" /><circle cx="1095" cy="143" r="11" />
     </g>
   </svg>
-  <div class="workbench-window" data-workbench-window>
-    <picture data-workbench-preview={JSON.stringify(workbenchPreviews)}>
-      <source media="(max-width: 639px)" srcset={preview.mobile.src} width={preview.mobile.width} height={preview.mobile.height} />
-      <img src={preview.desktop.src} width={preview.desktop.width} height={preview.desktop.height} alt="Picket 工作台中的分支、文件变更、本地保留和 C-Push 操作" fetchpriority="high" decoding="async" />
-    </picture>
-  </div>
+  <figure class="workbench-window" data-workbench-window data-entry={demoEntry} data-locale={locale}>
+    <div class="workbench-screen">
+      <picture data-workbench-preview={JSON.stringify(variants)}>
+        <source media="(max-width: 639px)" srcset={preview.mobile.src} width={preview.mobile.width} height={preview.mobile.height} />
+        <img src={preview.desktop.src} width={preview.desktop.width} height={preview.desktop.height} alt={text.poster} fetchpriority="high" decoding="async" />
+      </picture>
+      <template><iframe class="workbench-live" title={text.frame}></iframe></template>
+    </div>
+    <figcaption class="workbench-caption">{text.preview}</figcaption>
+  </figure>
 </div>
 
 <script>
+  import '../scripts/workbenchPreview';
   import '../scripts/plateAssembly';
 </script>

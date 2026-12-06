@@ -1,0 +1,31 @@
+---
+import Appearance from './Appearance.astro';
+import { publicUrl, repository } from '../lib/product';
+import { siteCopy, type SiteLocale } from '../lib/siteCopy';
+
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const text = siteCopy[locale];
+const switchToEnglish = locale === 'zh';
+const switchLabel = switchToEnglish ? 'Switch to English' : '切换到简体中文';
+---
+
+<nav class="site-tools" aria-label={text.tools}>
+  <Appearance locale={locale} />
+  <a class="nav-icon" data-language-switch href={publicUrl(switchToEnglish ? '' : 'zh/')} hreflang={switchToEnglish ? 'en' : 'zh-CN'} lang={switchToEnglish ? 'en' : 'zh-CN'} title={switchLabel} aria-label={switchLabel}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+  </a>
+  <a class="nav-icon" href={repository} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label={text.github}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.75 10.75 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.41.35.76 1.03.76 2.08v3.1c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+  </a>
+</nav>
+
+<style>
+  .site-tools { position: relative; display: flex; align-items: center; gap: var(--s-1); margin-inline-start: auto; }
+  .site-tools :global(.nav-icon) {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: var(--r-btn); cursor: pointer;
+  }
+  .site-tools :global(.nav-icon:hover), .site-tools :global(details[open] .nav-icon) { background: var(--surface); border-color: var(--line); }
+  .site-tools :global(.nav-icon:focus-visible) { outline: 2px solid var(--action); outline-offset: 1px; }
+</style>

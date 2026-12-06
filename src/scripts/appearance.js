@@ -19,17 +19,14 @@
     const material = glass ? 'glass' : 'solid';
     const changed = tone !== root.dataset.tone || material !== root.dataset.material;
     Object.assign(root.dataset, { tone, material, themeMode: preference.theme });
-    if (!controls) return;
     if (changed) document.dispatchEvent(new Event('picket-appearance-change'));
-    const { radios, toggle, hint, meta, image, mobile, variants } = controls;
+    if (!controls) return;
+    const { radios, toggle, hint, meta } = controls;
     for (const radio of radios) radio.checked = radio.value === preference.theme;
     toggle.checked = preference.glass;
     hint.hidden = glass || !preference.glass;
-    hint.textContent = hint.hidden ? '' : (supportsGlass ? '系统偏好要求实色，暂不使用玻璃。' : '此浏览器不支持玻璃，继续使用实色。');
+    hint.textContent = hint.hidden ? '' : (supportsGlass ? hint.dataset.preferSolid : hint.dataset.noGlass);
     meta?.setAttribute('content', getComputedStyle(root).getPropertyValue('--p-bg').trim());
-    const preview = variants[`${tone}-${material}`];
-    if (mobile.getAttribute('srcset') !== preview.mobile.src) mobile.srcset = preview.mobile.src;
-    if (image.getAttribute('src') !== preview.desktop.src) image.src = preview.desktop.src;
   }
 
   function save() {
@@ -39,13 +36,11 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const details = document.querySelector('[data-appearance]');
-    const picture = document.querySelector('[data-workbench-preview]');
-    if (!details || !picture) return;
+    if (!details) return;
     const radios = [...details.querySelectorAll('input[type="radio"]')];
     const toggle = details.querySelector('[data-glass-toggle]');
     controls = {
       radios, toggle, hint: details.querySelector('[data-glass-hint]'), meta: document.querySelector('meta[name="theme-color"]'),
-      image: picture.querySelector('img'), mobile: picture.querySelector('source'), variants: JSON.parse(picture.dataset.workbenchPreview),
     };
     for (const radio of radios) radio.addEventListener('change', () => {
       if (radio.checked && themes.has(radio.value)) { preference.theme = radio.value; save(); }

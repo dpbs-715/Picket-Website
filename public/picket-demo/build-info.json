@@ -4,55 +4,111 @@
   "sourceDirty": true,
   "entry": "index.html",
   "previews": {
-    "light": {
-      "solid": {
-        "desktop": {
-          "file": "preview/light-solid-desktop.webp",
-          "width": 760,
-          "height": 342
+    "en": {
+      "light": {
+        "solid": {
+          "desktop": {
+            "file": "preview/en-light-solid-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/en-light-solid-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         },
-        "mobile": {
-          "file": "preview/light-solid-mobile.webp",
-          "width": 356,
-          "height": 342
+        "glass": {
+          "desktop": {
+            "file": "preview/en-light-glass-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/en-light-glass-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         }
       },
-      "glass": {
-        "desktop": {
-          "file": "preview/light-glass-desktop.webp",
-          "width": 760,
-          "height": 342
+      "dark": {
+        "solid": {
+          "desktop": {
+            "file": "preview/en-dark-solid-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/en-dark-solid-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         },
-        "mobile": {
-          "file": "preview/light-glass-mobile.webp",
-          "width": 356,
-          "height": 342
+        "glass": {
+          "desktop": {
+            "file": "preview/en-dark-glass-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/en-dark-glass-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         }
       }
     },
-    "dark": {
-      "solid": {
-        "desktop": {
-          "file": "preview/dark-solid-desktop.webp",
-          "width": 760,
-          "height": 342
+    "zh": {
+      "light": {
+        "solid": {
+          "desktop": {
+            "file": "preview/zh-light-solid-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/zh-light-solid-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         },
-        "mobile": {
-          "file": "preview/dark-solid-mobile.webp",
-          "width": 356,
-          "height": 342
+        "glass": {
+          "desktop": {
+            "file": "preview/zh-light-glass-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/zh-light-glass-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         }
       },
-      "glass": {
-        "desktop": {
-          "file": "preview/dark-glass-desktop.webp",
-          "width": 760,
-          "height": 342
+      "dark": {
+        "solid": {
+          "desktop": {
+            "file": "preview/zh-dark-solid-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/zh-dark-solid-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         },
-        "mobile": {
-          "file": "preview/dark-glass-mobile.webp",
-          "width": 356,
-          "height": 342
+        "glass": {
+          "desktop": {
+            "file": "preview/zh-dark-glass-desktop.webp",
+            "width": 760,
+            "height": 342
+          },
+          "mobile": {
+            "file": "preview/zh-dark-glass-mobile.webp",
+            "width": 356,
+            "height": 342
+          }
         }
       }
     }

@@ -1,0 +1,75 @@
+---
+import SiteTools from './SiteTools.astro';
+import WorkbenchPlate from './WorkbenchPlate.astro';
+import appearanceBoot from '../scripts/appearance.js?raw';
+import { publicUrl, releases, version } from '../lib/product';
+import { siteCopy, type SiteLocale } from '../lib/siteCopy';
+import '../styles/home.css';
+
+interface Props { locale: SiteLocale }
+const { locale } = Astro.props;
+const text = siteCopy[locale];
+const title = `Picket — ${text.heading}`;
+const icon = publicUrl('picket-icon.svg');
+const share = publicUrl('share.jpg');
+---
+
+<!doctype html>
+<html lang={text.lang} class="picket-site" data-tone="light" data-theme-mode="system" data-material="solid" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={text.lead} />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={text.lead} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={Astro.site ? new URL(share, Astro.site).href : share} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <link rel="stylesheet" href={publicUrl('assets/system.css')} />
+    <link rel="stylesheet" href={publicUrl('assets/motion/motion.css')} />
+    <link rel="stylesheet" href={publicUrl('assets/layout/layout.css')} />
+    <script is:inline set:html={appearanceBoot}></script>
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">{text.skip}</a>
+        <a class="nav__logo" href={publicUrl(locale === 'zh' ? 'zh/' : '')} aria-label={text.home}><img src={icon} alt="" width="34" height="34" />Picket</a>
+        <SiteTools locale={locale} />
+      </div>
+    </header>
+
+    <main id="top" tabindex="-1">
+      <section class="hero hero--product" data-enter aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-text product-hero">
+            <div class="hero-heading">
+              <div>
+                <p class="release-note">v{version} · macOS 14+ · {text.hardware}</p>
+                <h1 id="hero-title" data-enter-whole>{text.heading}</h1>
+              </div>
+              <div>
+                <p class="hero__lead">{text.lead}</p>
+                <div class="btn-row">
+                  <a class="btn btn--primary" href={releases}>
+                    {text.download}
+                    <svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M3 11v3h10v-3" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <WorkbenchPlate locale={locale} />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline type="module" src={publicUrl('assets/motion/motion.js')}></script>
+  </body>
+</html>

@@ -2,6 +2,8 @@ import { disconnectedBackend, type WorkbenchBackend } from '../picket/src/featur
 import { emptyWorkbench, type Change, type WorkbenchState } from '../picket/src/features/workbench/state/workbench';
 import { makeRunProcessId, type RunCommandConfig, type RunProcessSnapshot } from '../picket/shared/run-protocol';
 
+import { demoCopy, type DemoLocale } from './copy';
+
 const repository = { id: 'demo-repo', name: 'paper-trail' };
 const worktreeId = 'demo-tree';
 const branch = 'feat/notes-sync';
@@ -14,9 +16,9 @@ const files: Change[] = [
   { id: 'env', path: '.env.local', status: 'M', localKeep: true, range: { kind: 'unstaged', added: 1, removed: 1 } },
 ];
 
-export function createWorkbench(theme: WorkbenchState['theme'], liquidGlass: boolean): WorkbenchState {
+export function createWorkbench(appearance: Pick<WorkbenchState, 'theme' | 'liquidGlass' | 'locale'>): WorkbenchState {
   return {
-    ...emptyWorkbench(), theme, liquidGlass, locale: 'zh',
+    ...emptyWorkbench(), ...appearance,
     repositories: [{ ...repository, branches: [{ name: branch, worktreeId }], localKeepPaths: ['.env.local'] }],
     worktrees: [{
       worktreeId, repositoryId: repository.id, sessionId: 'demo-session', scopeVersion: 'demo-scope',
@@ -27,16 +29,16 @@ export function createWorkbench(theme: WorkbenchState['theme'], liquidGlass: boo
     }],
     activeWorktreeId: worktreeId,
     repositorySettings: { [repository.id]: { editor: 'vscode', commitLanguage: 'en', runCommands: [service], localKeepPaths: ['.env.local'] } },
-    connections: [{ id: 'demo-connection', name: '网页模拟', provider: 'ollama' }],
-    models: [{ id: 'demo-model', connectionId: 'demo-connection', name: '模拟模型', provider: 'ollama', modelId: 'demo' }],
+    connections: [{ id: 'demo-connection', name: 'DeepSeek', provider: 'deepseek' }],
+    models: [{ id: 'demo-model', connectionId: 'demo-connection', name: 'DeepSeek', provider: 'deepseek', modelId: 'deepseek-chat' }],
     activeModelId: 'demo-model',
   };
 }
 
-const desktopOnly = '此操作需要 Picket 桌面版。';
 export const logs = ['$ pnpm dev', '[vite] Dev server ready', '[vite] Client connected'];
 
-export function createBrowserBackend(openLogs: (process?: RunProcessSnapshot) => void): WorkbenchBackend {
+export function createBrowserBackend(locale: DemoLocale, openLogs: (process?: RunProcessSnapshot) => void): WorkbenchBackend {
+  const { desktopOnly, plan, groups: groupTitle, summary: summarize } = demoCopy[locale];
   let process: RunProcessSnapshot | undefined;
   const start: NonNullable<WorkbenchBackend['startRunCommand']> = async (request) => {
     if (request.target.worktreeId !== worktreeId || request.command.id !== service.id) throw new Error(desktopOnly);
@@ -61,8 +63,8 @@ export function createBrowserBackend(openLogs: (process?: RunProcessSnapshot) =>
         ['chore: update local setup', selected.filter(({ id }) => id === 'lock' || id === 'env')],
       ] as const;
       const commits = groups.filter(([, changes]) => changes.length);
-      const title = '模拟提交计划';
-      const summary = `${selected.length} 个文件分成 ${commits.length} 组，未执行 Git 提交或推送。`;
+      const title = plan;
+      const summary = summarize(selected.length, commits.length);
       const { requestId, target, modelId } = command;
       return { protocolVersion: 2, kind: 'action', requestId, session: {
         runId: requestId, repositoryId: repository.id, worktreeId, sessionId: target.sessionId,
@@ -70,7 +72,7 @@ export function createBrowserBackend(openLogs: (process?: RunProcessSnapshot) =>
         frozenFileIds: selected.map(({ id }) => id), committedFileIds: [], skippedFileIds: [],
         status: 'done', summary, timeline: [], qaLog: [], commits: [], links: [], canRetryRemaining: false,
         message: { id: `plan-${requestId}`, kind: 'done', title, description: summary, card: {
-          title, subtitle: summary, blocks: [{ type: 'code', title: '提交分组', content: commits.flatMap(([label, changes]) => [label, ...changes.map(({ path }) => `  ${path}`)]).join('\n') }],
+          title, subtitle: summary, blocks: [{ type: 'code', title: groupTitle, content: commits.flatMap(([label, changes]) => [label, ...changes.map(({ path }) => `  ${path}`)]).join('\n') }],
         } },
       } };
     },

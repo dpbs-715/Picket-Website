@@ -57,28 +57,34 @@ async function capturePreviews(root) {
     await mkdir(join(root, 'preview'));
     return await inChrome(async ({ send, until, evaluate, errors }) => {
       await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-      const screenshots = {};
-      for (const tone of ['light', 'dark']) {
-        screenshots[tone] = {};
-        for (const material of ['solid', 'glass']) {
-          const glass = material === 'glass';
-          await send('Emulation.setDefaultBackgroundColorOverride', glass ? { color: { r: 0, g: 0, b: 0, a: 0 } } : {});
-          screenshots[tone][material] = {};
-          for (const [device, width, height] of [['desktop', 760, 342], ['mobile', 356, 342]]) {
-            await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
-            const url = `${server.origin}/index.html?capture=${device}&theme=${tone}&glass=${Number(glass)}`;
-            await send('Page.navigate', { url });
-            await until(`location.href === ${JSON.stringify(url)} && document.documentElement.dataset.demoReady === '1' && !!document.querySelector('.changes-list')`);
-            await evaluate('document.fonts.ready.then(() => true)');
-            const file = `preview/${tone}-${material}-${device}.webp`;
-            const { data } = await send('Page.captureScreenshot', { format: 'webp', quality: 90, clip: { x: 0, y: 0, width, height, scale: 1 } });
-            await writeFile(join(root, file), Buffer.from(data, 'base64'));
-            screenshots[tone][material][device] = { file, width, height };
-          }
-        }
+      const screenshots = { en: {}, zh: {} };
+      for (const [locale, variants] of Object.entries(screenshots)) {
+        for (const tone of ['light', 'dark']) variants[tone] = {};
+        await captureLocale(locale, variants);
       }
       if (errors.length) throw new Error(errors.join('\n'));
       return screenshots;
+
+      async function captureLocale(locale, variants) {
+        for (const tone of Object.keys(variants)) {
+          for (const material of ['solid', 'glass']) {
+            const glass = material === 'glass';
+            await send('Emulation.setDefaultBackgroundColorOverride', glass ? { color: { r: 0, g: 0, b: 0, a: 0 } } : {});
+            variants[tone][material] = {};
+            for (const [device, width, height] of [['desktop', 760, 342], ['mobile', 356, 342]]) {
+              await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 2, mobile: false });
+              const url = `${server.origin}/index.html?capture=${device}&theme=${tone}&glass=${Number(glass)}&locale=${locale}`;
+              await send('Page.navigate', { url });
+              await until(`location.href === ${JSON.stringify(url)} && document.documentElement.dataset.demoReady === '1' && !!document.querySelector('.changes-list')`);
+              await evaluate('document.fonts.ready.then(() => true)');
+              const file = `preview/${locale}-${tone}-${material}-${device}.webp`;
+              const { data } = await send('Page.captureScreenshot', { format: 'webp', quality: 90, clip: { x: 0, y: 0, width, height, scale: 1 } });
+              await writeFile(join(root, file), Buffer.from(data, 'base64'));
+              variants[tone][material][device] = { file, width, height };
+            }
+          }
+        }
+      }
     });
   } finally { await server.close(); }
 }

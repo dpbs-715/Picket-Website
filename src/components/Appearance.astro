@@ -1,35 +1,32 @@
 ---
-const modes = [
-  { id: 'system', label: '跟随系统' },
-  { id: 'light', label: '浅色' },
-  { id: 'dark', label: '深色' },
-];
+import { siteCopy, type SiteLocale } from '../lib/siteCopy';
+
+interface Props { locale: SiteLocale }
+const text = siteCopy[Astro.props.locale];
+const modes = ['system', 'light', 'dark'] as const;
 ---
 
 <details class="appearance" data-appearance hidden>
-  <summary class="appearance-trigger">
+  <summary class="appearance-trigger nav-icon" aria-label={text.appearance} title={text.appearance}>
     <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor" /></svg>
-    外观
   </summary>
-  <div class="appearance-panel" role="group" aria-label="官网外观">
+  <div class="appearance-panel" role="group" aria-label={text.appearance}>
     <fieldset>
-      <legend>主题</legend>
+      <legend>{text.theme}</legend>
       <div class="appearance-modes">
-        {modes.map(({ id, label }) => (
-          <label><input type="radio" name="site-theme" value={id} checked={id === 'system'} />{label}</label>
+        {modes.map((id) => (
+          <label><input type="radio" name="site-theme" value={id} checked={id === 'system'} />{text[id]}</label>
         ))}
       </div>
     </fieldset>
-    <label class="appearance-glass">液态玻璃 <input type="checkbox" role="switch" data-glass-toggle aria-describedby="glass-hint" /></label>
-    <p id="glass-hint" data-glass-hint hidden></p>
+    <label class="appearance-glass">{text.glass} <input type="checkbox" role="switch" data-glass-toggle aria-describedby="glass-hint" /></label>
+    <p id="glass-hint" data-glass-hint data-prefer-solid={text.preferSolid} data-no-glass={text.noGlass} hidden></p>
   </div>
 </details>
 
 <style>
-  .appearance { position: relative; margin-inline-start: auto; }
-  .appearance-trigger { min-height: 44px; display: flex; align-items: center; gap: var(--s-2); padding: 0 var(--s-3); cursor: pointer; border: 1px solid var(--line); border-radius: var(--r-btn); font-size: var(--t-small); list-style: none; }
+  .appearance-trigger { list-style: none; }
   .appearance-trigger::-webkit-details-marker { display: none; }
-  .appearance[open] .appearance-trigger, .appearance-trigger:hover { background: var(--surface); }
   .appearance-panel {
     position: absolute;
     z-index: 1;
