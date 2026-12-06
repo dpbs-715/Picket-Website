@@ -1,59 +1,30 @@
-# Picket Website
+# Picket 官网
 
-Picket 官网首版，使用 Astro、TypeScript 和 GSAP。当前首屏原型采用左右布局：左侧为标题、下载入口和核心能力说明，右侧为 Picket 独立打包后的 Web Demo。
+Astro 静态首页。只展示 Picket 工作台和 macOS 下载入口。工作台图片来自最新的浏览器构建；GSAP 在首屏把三层界面合到一起，不拦截滚动。右上角可选跟随系统、浅色或深色，并独立开关网页端液态玻璃。开启减少动态效果时使用完整的静态画面；减少透明度或增强对比度时使用实色。
 
-## 本地开发
+## 本地预览
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-官网不直接依赖 Picket 源码、React 或桌面应用包。试玩来自 `public/picket-demo/` 中的静态构建产物，通过同源 iframe 嵌入。
-
-## 首屏原型
-
-- 左侧文字与右侧 Workbench 的响应式布局。
-- GSAP 先构建包含头部和工作区的完整 Card 骨架，再补充窗口栏、分支栏、文件行、输入区和底部操作区，最后切换成真实 Web Demo。
-- 支持跳过动效与 `prefers-reduced-motion`，静态 HTML 默认保留完整内容。
-- 真实 Picket Web Demo 支持文件勾选、模拟 C-Push、Git／运行切换、服务启停和日志。
-- 官网工具栏通过 `postMessage` 重置 iframe 内的演示状态。
-- 所有 Git、提交、服务和日志均为浏览器示例，不访问本机环境。
-- 窄屏下工作台使用内部横向滚动，不扩大官网页面宽度。
-
-主要代码：
-
-- `src/pages/index.astro`：首屏、工具栏与 iframe。
-- `src/scripts/assembly.ts`：GSAP 组装时间轴与清理。
-- `src/scripts/picketBlueprint.ts`：Picket 结构化组装蓝图。
-- `src/scripts/demoEmbed.ts`：Web Demo 就绪与重置消息。
-- `src/styles/home.css`：官网视觉与响应式布局。
-- `public/picket-demo/`：从 Picket 仓库同步的生成产物，不参与官网源码类型检查。
-
-## 更新 Web Demo
-
-默认读取相邻的 `../Picket` 仓库，也可以通过 `PICKET_REPO` 指定路径：
-
-```bash
-pnpm demo:sync
-# 或
-PICKET_REPO=/path/to/Picket pnpm demo:sync
-```
-
-该命令在 Picket 仓库执行 `pnpm web-demo:build`，然后将 `dist-web-demo/` 同步到 `public/picket-demo/`。`build-info.json` 记录来源提交以及构建时工作区是否包含未提交修改。
-
-## 检查与构建
-
 ```bash
 pnpm check
-pnpm build
+pnpm ui:verify
 pnpm preview
 ```
 
-构建产物输出到 `dist/`。
+`ui:verify` 先构建 `dist/`，再用本机 Chrome 检查首屏、各屏宽、外观、动效以及独立演示。截图保存在 `.taste-skill/verification/`。Chrome 不在默认位置时可指定 `CHROME_PATH`。
 
-## 原型限制
+## 更新工作台图片和演示
 
-Picket Web Demo 当前约 1 MB（minified，gzip 约 308 KB），Picket 构建会保留大 chunk 警告。它作为独立 iframe 加载，不进入官网主 JS；后续仍应在 Picket 侧优化专用 Web Demo 的依赖和分包。
+使用已安装依赖的 Picket 检出（当前是 `0.4.0`、`9d2fc09`）：
 
-当前只验证首屏需求。后续滚动区块、完整响应式 Workbench，以及桌面专属按钮的网页行为尚未纳入本原型。
+```bash
+PICKET_REPO=/path/to/Picket pnpm demo:sync
+```
+
+默认查找相邻的 `../Picket`。该命令用 Picket 的真实 React 工作台加独立的浏览器演示入口构建，并截取对应浅／深、实色／玻璃的预览。它不更改 Picket 检出。`public/picket-demo/build-info.json` 记录来源版本、提交及图片清单。更新时同步整个生成目录，不单独修改产物。
+
+`/picket-demo/index.html` 保留独立演示，首页不嵌入、不主动加载。演示中的 Git 提交和服务日志只使用示例数据，不操作本机、不连接模型。样式使用 Taste Skill 的布局与动效基础，许可见 `public/assets/LICENSE.md`。

@@ -1,125 +1,72 @@
 ---
+import Appearance from '../components/Appearance.astro';
+import WorkbenchPlate from '../components/WorkbenchPlate.astro';
+import appearanceBoot from '../scripts/appearance.js?raw';
+import { publicUrl, releases, version } from '../lib/product';
 import '../styles/home.css';
+
+const title = 'Picket — Mac 上的 Git 工作台';
+const description = '勾选要提交的文件，交给 Picket 拆分、提交并推送。在同一个工作台启停开发服务、查看日志。';
+const icon = publicUrl('picket-icon.svg');
+const share = publicUrl('share.jpg');
 ---
 
 <!doctype html>
-<html lang="zh-CN" class="picket-home-root">
+<html lang="zh-CN" class="picket-site" data-tone="light" data-theme-mode="system" data-material="solid" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="Picket：在 IDE 旁边，提交代码，运行服务。体验真实 Picket 工作台与浏览器演示数据。" />
-    <link rel="icon" href="/picket-icon.svg" type="image/svg+xml" />
-    <title>Picket — 在 IDE 旁边，提交代码，运行服务</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={Astro.site ? new URL(share, Astro.site).href : share} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={icon} type="image/svg+xml" />
+    <link rel="stylesheet" href={publicUrl('assets/system.css')} />
+    <link rel="stylesheet" href={publicUrl('assets/motion/motion.css')} />
+    <link rel="stylesheet" href={publicUrl('assets/layout/layout.css')} />
+    <script is:inline set:html={appearanceBoot}></script>
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   </head>
-  <body class="picket-home" data-assembly-root>
-    <a class="skip-link" href="#demo">跳到工作台试玩</a>
-    <div data-assembly-content>
-      <header class="site-header" data-assemble="nav">
-        <div class="page-container header-inner">
-          <a class="brand" href="#top" aria-label="Picket 首页" data-assemble="brand">
-            <img src="/picket-icon.svg" alt="" width="38" height="38" />
-            <span>Picket</span>
-          </a>
-          <nav class="site-nav" aria-label="主导航">
-            <a href="#demo">功能</a>
-            <a href="https://github.com/dpbs-715/Picket" target="_blank" rel="noreferrer">
-              GitHub
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5m-5-1h5v5" /></svg>
-            </a>
-          </nav>
-        </div>
-      </header>
+  <body>
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">跳到正文</a>
+        <a class="nav__logo" href={publicUrl('')} aria-label="Picket 首页"><img src={icon} alt="" width="34" height="34" />Picket</a>
+        <Appearance />
+      </div>
+    </header>
 
-      <main id="top" class="page-container">
-        <div class="first-screen">
-          <section class="hero" aria-labelledby="hero-title">
-          <h1 id="hero-title" class="hero-title" aria-label="在 IDE 旁边，提交代码，运行服务" data-assemble="title">
-            <span class="hero-title-line" data-type-line aria-hidden="true">在 IDE 旁边，</span>
-            <span class="hero-title-line" data-type-line aria-hidden="true">提交代码，运行服务</span>
-          </h1>
-          <p class="hero-description" data-assemble="description">勾选改动、拆分提交，集中启停本地服务。</p>
-          <div class="hero-actions" data-assemble="actions">
-            <a class="button button-primary" href="https://github.com/dpbs-715/Picket/releases/latest" target="_blank" rel="noreferrer">
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-3-3 3 3 3-3M4 13v3h12v-3" /></svg>
-              下载 macOS 版
-            </a>
-            <a class="button button-secondary" href="#demo">
-              试用工作台
-              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
-            </a>
-          </div>
-          <div class="hero-points" aria-label="Picket 三项核心能力">
-            <div class="hero-point" data-assemble="detail">
-              <span class="hero-point-number">01</span>
-              <div><h2>勾选改动</h2><p>只选择这次准备提交的文件和范围。</p></div>
-            </div>
-            <div class="hero-point" data-assemble="detail">
-              <span class="hero-point-number">02</span>
-              <div><h2>拆分提交</h2><p>把一组改动整理成清晰、可读的提交。</p></div>
-            </div>
-            <div class="hero-point" data-assemble="detail">
-              <span class="hero-point-number">03</span>
-              <div><h2>运行服务</h2><p>在旁边集中查看服务状态和日志。</p></div>
-            </div>
-          </div>
-        </section>
-
-        <section id="demo" class="demo-section" aria-label="Picket 工作台浏览器试玩">
-          <div class="picket-demo">
-            <div class="demo-toolbar" data-assemble="demo-toolbar">
-              <div class="demo-repository">
-                <svg viewBox="0 0 20 20" aria-hidden="true">
-                  <circle cx="5" cy="4" r="2" /><circle cx="5" cy="16" r="2" /><circle cx="15" cy="7" r="2" />
-                  <path d="M5 6v8m2-5c4 0 3-4 6-4" />
-                </svg>
-                <span>示例仓库</span>
-                <span class="demo-badge">Web 构建产物</span>
+    <main id="top" tabindex="-1">
+      <section class="hero hero--product" data-enter aria-labelledby="hero-title">
+        <div class="wrap">
+          <div class="hero-text product-hero">
+            <div class="hero-heading">
+              <div>
+                <p class="release-note">v{version} · macOS 14+ · Apple 芯片</p>
+                <h1 id="hero-title" data-enter-whole>Mac 上的 Git 工作台</h1>
               </div>
-              <button type="button" class="demo-reset" data-demo-reset>
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 6.3A7 7 0 1 1 3 12.8M4.2 6.3V2.8m0 3.5h3.5" /></svg>
-                重置演示
-              </button>
+              <div>
+                <p class="hero__lead">勾选文件，交给 C-Push 拆分、提交并推送。开发服务的启停和日志，也在同一个窗口。</p>
+                <div class="btn-row">
+                  <a class="btn btn--primary" href={releases}>
+                    下载 macOS 版
+                    <svg class="m-arrow" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m-3-3 3 3 3-3M3 11v3h10v-3" /></svg>
+                  </a>
+                </div>
+              </div>
             </div>
-            <div class="demo-scroll" data-assemble="workbench">
-              <div class="demo-embed-loading" data-demo-loading>正在载入 Picket Web Demo…</div>
-              <iframe
-                class="demo-embed-frame"
-                data-picket-demo-frame
-                src="/picket-demo/web-demo/index.html?locale=zh"
-                title="Picket Workbench 浏览器试玩"
-              ></iframe>
-            </div>
+            <WorkbenchPlate />
           </div>
-          <p class="demo-caption">
-            <span class="caption-dot" aria-hidden="true" />
-            真实 Picket Workbench · 模拟 Git、提交与服务数据 · 不访问本机环境
-          </p>
-        </section>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
 
-    <button type="button" class="assembly-skip" data-assembly-skip>跳过动效</button>
-    <div class="assembly-layer" aria-hidden="true">
-      <div class="assembly-ruler assembly-ruler-top" data-assembly-ruler></div>
-      <div class="assembly-ruler assembly-ruler-left" data-assembly-ruler></div>
-      <div class="assembly-cursor cursor-align" data-assembly-cursor="align">
-        <svg viewBox="0 0 28 32"><path d="M4 3v22l6-6 5 10 4-2-5-10h9Z" /></svg>
-        <span>align-01</span>
-      </div>
-      <div class="assembly-cursor cursor-type" data-assembly-cursor="type">
-        <svg viewBox="0 0 28 32"><path d="M4 3v22l6-6 5 10 4-2-5-10h9Z" /></svg>
-        <span>type-02</span>
-      </div>
-      <div class="assembly-cursor cursor-layout" data-assembly-cursor="layout">
-        <svg viewBox="0 0 28 32"><path d="M4 3v22l6-6 5 10 4-2-5-10h9Z" /></svg>
-        <span>layout-03</span>
-      </div>
-    </div>
-
-    <script>
-      import '../scripts/demoEmbed';
-      import '../scripts/assembly';
-    </script>
+    <script is:inline type="module" src={publicUrl('assets/motion/motion.js')}></script>
   </body>
 </html>
