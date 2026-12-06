@@ -5,7 +5,7 @@
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const solidPreferences = ['(prefers-reduced-transparency: reduce)', '(prefers-contrast: more)', '(forced-colors: active)'].map((query) => matchMedia(query));
   const supportsGlass = CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)');
-  let preference = { theme: 'system', glass: false };
+  let preference = { theme: 'system', glass: true };
   let controls;
 
   try {
