@@ -1,0 +1,64 @@
+---
+import { workbenchPreviews } from '../lib/product';
+
+const preview = workbenchPreviews['light-solid'];
+// Two engraved branches take different paths and converge at the right edge.
+const ridges = Array.from({ length: 28 }, (_, index) => {
+  const d = index * 6;
+  return `M -30 ${335 + d} C 134 ${341 + d} 180 ${205 + d * .45} 304 ${153 + d * .52}
+    C 449 ${91 + d * .46} 531 ${125 + d * .24} 618 ${62 + d * .28}
+    S 831 ${-26 + d * .54} 902 ${76 + d * .91}
+    C 974 ${172 + d * .91} 1046 ${184 + d * .54} 1310 ${110 + d * .82}`;
+});
+const folds = Array.from({ length: 17 }, (_, index) => {
+  const d = index * 7;
+  return `M -24 ${420 + d} C 146 ${424 + d} 191 ${304 + d * .68} 386 ${330 + d * .22}
+    S 586 ${475 + d * .54} 767 ${366 + d * .29}
+    S 980 ${201 + d * .58} 1305 ${205 + d * .56}`;
+});
+---
+
+<div class="workbench-plate hero__stage" data-visual data-moment="picket-assembly">
+  <svg class="plate-art" viewBox="0 0 1280 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="engraving" x2="1" y1=".2" y2=".8">
+        <stop stop-color="var(--plate-line)" stop-opacity=".6" />
+        <stop offset=".40" stop-color="var(--plate-line)" stop-opacity=".15" />
+        <stop offset=".68" stop-color="var(--plate-line)" stop-opacity=".57" />
+        <stop offset="1" stop-color="var(--plate-line)" stop-opacity=".84" />
+      </linearGradient>
+      <radialGradient id="ink-disc" cx="33%" cy="27%" r="78%">
+        <stop stop-color="var(--plate-light)" />
+        <stop offset="1" stop-color="var(--plate-line)" />
+      </radialGradient>
+      <filter id="paper-fibre">
+        <feTurbulence type="fractalNoise" baseFrequency=".81" numOctaves="3" seed="11" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+    </defs>
+    <rect class="plate-fibre" width="1280" height="520" filter="url(#paper-fibre)" />
+    <g fill="none" stroke="url(#engraving)">
+      {ridges.map((d, index) => <path d={d} stroke-width={index % 7 === 0 ? 1.65 : .7} />)}
+      {folds.map((d, index) => <path d={d} stroke-width={index % 6 === 0 ? 1.4 : .65} />)}
+    </g>
+    <g fill="none" stroke="var(--plate-line)" opacity=".55" stroke-width=".85">
+      <path d="M52 56h84M72 36v40m1136-40v40m-64-20h84M52 464h84m-64-20v40m1136-40v40m-64-20h84" />
+      <path d="M95 56h1090m-1090 408h1090M72 85v346m1136-346v346" stroke-dasharray="1 7" />
+      <circle cx="1044" cy="140" r="106" stroke-dasharray="2 13" />
+      <path data-assembly-ink d="M88 343h75l63-56h161m524-72h101l83-72h94" />
+    </g>
+    <g fill="url(#ink-disc)" stroke="var(--plate-light)" stroke-width=".8">
+      <circle cx="163" cy="343" r="7" /><circle cx="1095" cy="143" r="11" />
+    </g>
+  </svg>
+  <div class="workbench-window" data-workbench-window>
+    <picture data-workbench-preview={JSON.stringify(workbenchPreviews)}>
+      <source media="(max-width: 639px)" srcset={preview.mobile.src} width={preview.mobile.width} height={preview.mobile.height} />
+      <img src={preview.desktop.src} width={preview.desktop.width} height={preview.desktop.height} alt="Picket 工作台中的分支、文件变更、本地保留和 C-Push 操作" fetchpriority="high" decoding="async" />
+    </picture>
+  </div>
+</div>
+
+<script>
+  import '../scripts/plateAssembly';
+</script>
