@@ -1,7 +1,7 @@
 {
-  "version": "0.4.0",
-  "sourceCommit": "9d2fc095f588987d360d7554dd9984b2f013cc58",
-  "sourceDirty": true,
+  "version": "0.5.3",
+  "sourceCommit": "b280514f4850865eee8e08c4fe9564cc31cf441f",
+  "sourceDirty": false,
   "entry": "index.html",
   "previews": {
     "en": {

@@ -61,19 +61,22 @@ try {
 
     await view(1440, 900);
     await go('/?appearance');
-    await until(`${live} && !${card}.inert`);
+    await until(`${live} && !${card}.inert && ${glass}.checked && !!${app}.querySelector('.workbench[data-liquid-glass]')`);
     await clickInPreview('[data-main-view=run]', { evaluate, send });
     const historyLength = await evaluate('history.length');
     await evaluate(`${appearance}.querySelector('summary').click()`);
     await until(`${appearance}.open`);
     await preferences(['prefers-color-scheme', 'dark']);
-    await until("document.documentElement.dataset.tone === 'dark' && document.querySelector('[data-workbench-preview] img').currentSrc.includes('dark-solid')");
+    await until("document.documentElement.dataset.tone === 'dark' && document.querySelector('[data-workbench-preview] img').currentSrc.includes('dark-glass')");
     await until(`${app}.documentElement.dataset.theme === 'dark'`);
     // CDP media overrides apply to every frame. Release the override to test real CSS color-scheme inheritance.
     await preferences();
     await choose('light');
     await until(`document.documentElement.dataset.themeMode === 'light' && ${app}.documentElement.dataset.theme === 'light'`);
     assert(await evaluate(`!!${app}.querySelector('.run-start-icon')`), 'Changing tone should preserve preview state');
+    await evaluate(`${glass}.click()`);
+    await until("document.documentElement.dataset.material === 'solid' && document.querySelector('[data-workbench-preview] img').currentSrc.includes('light-solid')");
+    await until(`${live} && !${app}.querySelector('.workbench[data-liquid-glass]')`);
     await evaluate(`${glass}.click()`);
     await until("document.documentElement.dataset.material === 'glass' && document.querySelector('[data-workbench-preview] img').currentSrc.includes('light-glass')");
     await until(`${live} && !!${app}.querySelector('.workbench[data-liquid-glass]')`);
@@ -144,7 +147,7 @@ async function verifyLanguages({ until, evaluate, shot }) {
   await until(`location.pathname === '/zh/' && ${ready} && ${app}.documentElement.lang === 'zh-CN'`);
   assert(await evaluate(`document.documentElement.lang === 'zh-CN' && document.querySelector('h1').textContent.includes('Git 工作台')
     && ${app}.querySelector('[data-main-view=run]').textContent.trim() === '运行' && ${app}.body.innerText.includes('DeepSeek')
-    && document.querySelector('[data-workbench-preview] img').currentSrc.includes('/zh-light-solid-mobile.webp')`), 'The site, embedded build and poster must switch together');
+    && document.querySelector('[data-workbench-preview] img').currentSrc.includes('/zh-light-glass-mobile.webp')`), 'The site, embedded build and poster must switch together');
   await evaluate(`${app}.querySelector('.action-split-main').click()`);
   await until(`${app}.querySelector('.message-expanded')?.textContent.includes('未执行 Git 提交或推送')`);
   await shot('zh-demo-mobile');

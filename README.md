@@ -21,7 +21,7 @@ pnpm preview
 
 ## 更新首屏预览和独立演示
 
-使用已安装依赖的 Picket 检出（当前是 `0.4.0`、`9d2fc09`）：
+使用已安装依赖的 Picket 检出；更新演示时建议使用最新正式发布的标签：
 
 ```bash
 PICKET_REPO=/path/to/Picket pnpm demo:sync
